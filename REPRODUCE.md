@@ -39,31 +39,56 @@ Disclosure: this is a hackathon entry. I'm competing in Telegraph Hackathon Seas
   Diamond (read it with `entityBonds()`; anyone can mint test USDC), plus a little Sepolia ETH for gas. Our
   registrations in this repo were made on the old Diamond, where the bond was paid in MACHINA.
 
-## 1. Call the truth sources
+## 1. Reproduce the truth sources
 
-Truth sources are the public reference answers an evaluator checks miners against. Ours need no key:
+These examples use public, keyless data. On 29 Nov 2026 the registered weather and sanctions URLs returned
+HTTP 403 during an AWS account verification hold. The pool rows still reference those URLs. The steps below
+use the published weather code and a live copy of the sanctions screen.
+
+### Weather (WEATHER_FORECAST_VERIFY)
+
+From this clone, run the same station lookup locally against NOAA. This checks the lookup and its source data.
+The registered Lambda URL is listed in the [weather source README](wfv-station-source-v1/README.md).
 
 ```sh
-# Weather (WEATHER_FORECAST_VERIFY): the nearest NOAA GHCN-Daily station's record for a place and day
-curl -s 'https://wdauaeyvk7mcfzuxewk3mqkhvu0klqwo.lambda-url.eu-north-1.on.aws/verify?location=Denver,%20Colorado&date=2026-10-20'
-# -> "temp_max_c": 21.1 at station USC00052223 (DENVER WATER DEPT, 2.3 km away), with the NOAA query URL it used
+cd wfv-station-source-v1
+python3 -B test_wfv.py
+# -> ok (offline checks with a canned NOAA response)
+python3 -B - <<'PYTHON'
+import json
+import sys
 
-# Sanctions (SANCTIONS_SCREENING_MATCH): OFAC SDN and non-SDN, UN and EU lists, rebuilt daily
-curl -s 'https://ngrgakvwtxioa2kkdllvhn5pza0fxqcb.lambda-url.eu-north-1.on.aws/screen?name=Lazarus%20Group'
+sys.path.insert(0, "app")
+from _wfv import verify
+
+status, result = verify("Denver, Colorado", "2026-10-20")
+print(json.dumps(result, indent=2))
+sys.exit(0 if status == 200 else 1)
+PYTHON
+cd ..
+```
+
+Expected live NOAA result: `temp_max_c` 21.1 at station `USC00052223` (DENVER WATER DEPT, 2.3 km away),
+with the NOAA query URL. This is the source reading used in the example pairs in step 3.
+
+### Sanctions, SSL and macro
+
+```sh
+# Sanctions: the daily-refreshed standby screen, which also serves miner 64175
+curl -fsS --get 'https://ezgc5cniaxnabra4i6uu7b2yie0eiiti.lambda-url.eu-north-1.on.aws/screen' --data-urlencode 'name=Lazarus Group'
 # -> "matched": true, "LAZARUS GROUP" on OFAC SDN, score 1.00, plus each list's publication date
 
-# SSL (SSL_VERIFICATION_CERT): a live TLS handshake with hostname verification; private addresses refused
-curl -s 'https://rxmhjv4nbzdeshevacrsvteaqy0csphi.lambda-url.eu-north-1.on.aws/check?host=expired.badssl.com'
+# SSL: a live TLS handshake with hostname verification
+curl -fsS 'https://rxmhjv4nbzdeshevacrsvteaqy0csphi.lambda-url.eu-north-1.on.aws/check?host=expired.badssl.com'
 # -> "valid": false, "reason": "certificate rejected: certificate has expired"
 
-# Macro (MACRO_ECONOMIC_INDICATOR): the World Bank WDI API, called directly (no wrapper of ours)
-curl -s 'https://api.worldbank.org/v2/country/USA/indicator/SL.UEM.TOTL.ZS?date=2019&format=json'
+# Macro: the World Bank WDI API
+curl -fsS 'https://api.worldbank.org/v2/country/USA/indicator/SL.UEM.TOTL.ZS?date=2019&format=json'
 # -> "value": 3.669 (US unemployment, 2019, modelled ILO estimate)
 ```
 
-What each source does and its measured accuracy are in [wfv-station-source-v1](wfv-station-source-v1/),
-[sanctions-truth-source-v1](sanctions-truth-source-v1/), [ssl-truth-source-v1](ssl-truth-source-v1/) and
-[macro-truth-source-v1](macro-truth-source-v1/).
+See the [sanctions](sanctions-truth-source-v1/), [SSL](ssl-truth-source-v1/) and [macro](macro-truth-source-v1/)
+source folders for methods and coverage.
 
 ## 2. Run the comparator test
 
@@ -102,7 +127,8 @@ but 0.17–0.88 within error families, and prompt overlap 0.783, mostly legitima
 
 ## 4. Verify the weather adapter package
 
-Our v6 adapter became the first canonical scorer for WEATHER_FORECAST_VERIFY. The bytes registered on-chain are in
+Our v6 adapter became the first canonical scorer for WEATHER_FORECAST_VERIFY on 13 Nov 2026. Since epoch 68,
+Telegraph has used its GENERIC MiniCheck adapter for judgment Intents. The historical v6 registration bytes are in
 [wfv-adapter-v6](wfv-adapter-v6/):
 
 ```sh
