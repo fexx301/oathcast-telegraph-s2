@@ -2,6 +2,33 @@
 
 The miner is OathCast v20 source (`c051cdb`, the same `src/` as production), run locally against live Open-Meteo with `{location, date}` only. The reference is the nearest NOAA GHCN-Daily station (our station Lambda), read live. Run 2026-11-07.
 
+## v21 replay, 29 Nov 2026
+
+The local OathCast v21 release source from commit `e73a644` ran all 100 frozen city-days against live Open-Meteo.
+Scoring used the saved NOAA responses from the v20 run. All 100 miner responses matched v20. The miner answered
+all cases after two transient upstream retries. Eight saved NOAA cases had no reading.
+
+| Metric | v21 result | Frozen pass bar |
+|---|---:|---:|
+| Scored cases | 92/100 | At least 60/100 |
+| Daily highs within ±2 °C | 81.5% | At least 75% |
+| Daily-high mean absolute error | 1.35 °C | At most 2.0 °C |
+
+**PASS.** The group covering Asia-Pacific and other locations scored 11 of 17 within ±2 °C. The replay measures
+historical-day estimates on this set. The live production checks separately cover the future forecast and refusal paths.
+See the [v21 summary](RESULT-v21.json), [per-case outputs](results-v21.jsonl), and [replay script](replay_v21.py).
+
+To replay, run this from the root of this evidence repo with Python 3.11 or later and access to Open-Meteo. Use a fresh
+OathCast checkout and a separate output directory for the new results.
+
+```sh
+git clone https://github.com/fexx301/oathcast ../oathcast-v21
+git -C ../oathcast-v21 switch --detach e73a644ef617cffcc30aa8eff533bce0f7360004
+python3 -B wfv-miner-quality-v1/replay_v21.py --oathcast ../oathcast-v21 --output-dir ./v21-replay-output
+```
+
+## Original v20 run, 7 Nov 2026
+
 ## Daily high (`temp_max_c`)
 
 | | Covered | MAE | Median | ≤1 °C | ≤2 °C | ≤3 °C | Mean bias (miner − station) |

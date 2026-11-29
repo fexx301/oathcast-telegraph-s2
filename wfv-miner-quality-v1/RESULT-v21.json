@@ -1,0 +1,215 @@
+{
+  "release": "2026-11-28-verify-v21",
+  "deployment_source_commit": "e73a644ef617cffcc30aa8eff533bce0f7360004",
+  "checkout_commit": "1c8917e289eac0ecd631aa4819e7d06ab402fa9e",
+  "evaluated_at": "2026-11-29T11:31:29+00:00",
+  "method": "Local v21 service against live Open-Meteo; NOAA frozen from results.jsonl",
+  "saved_results_sha256": "e8c9fb4d3aa867df654bc2eba4dda50e3a10ff644f14ab9bd420d55576a79d7c",
+  "overall": {
+    "n": 100,
+    "covered": 92,
+    "mae": 1.35,
+    "median": 1.3,
+    "within_1": 0.424,
+    "within_2": 0.815,
+    "within_3": 0.935,
+    "bias_mean": -0.75,
+    "mae_min": 1.34,
+    "wet_dry_agree": "67/84"
+  },
+  "by_group": {
+    "us_ca": {
+      "n": 50,
+      "covered": 50,
+      "mae": 1.24,
+      "median": 1.3,
+      "within_1": 0.4,
+      "within_2": 0.86,
+      "within_3": 0.96,
+      "bias_mean": -1.04,
+      "mae_min": 1.34,
+      "wet_dry_agree": "40/46"
+    },
+    "europe": {
+      "n": 30,
+      "covered": 25,
+      "mae": 1.38,
+      "median": 1.2,
+      "within_1": 0.48,
+      "within_2": 0.84,
+      "within_3": 0.92,
+      "bias_mean": -0.4,
+      "mae_min": 1.1,
+      "wet_dry_agree": "19/24"
+    },
+    "other": {
+      "n": 20,
+      "covered": 17,
+      "mae": 1.64,
+      "median": 1.4,
+      "within_1": 0.412,
+      "within_2": 0.647,
+      "within_3": 0.882,
+      "bias_mean": -0.41,
+      "mae_min": 1.68,
+      "wet_dry_agree": "8/14"
+    }
+  },
+  "miner_refusals": [],
+  "station_refusals": 8,
+  "transport_retries": 2,
+  "same_weather_values_as_v20": 100,
+  "worst5": [
+    {
+      "location": "Lisbon",
+      "date": "2026-09-24",
+      "err_max": 4.8,
+      "station": {
+        "location": "Lisbon, Lisbon, PT",
+        "date": "2026-09-24",
+        "temp_max_c": 30.2,
+        "temp_min_c": 21.3,
+        "precipitation_mm": 0.5,
+        "condition": null,
+        "station": {
+          "id": "PO000008535",
+          "name": "LISBOA GEOFISICA",
+          "distance_km": 0.9,
+          "lat": 38.7167,
+          "lon": -9.15
+        },
+        "place": {
+          "name": "Lisbon",
+          "admin1": "Lisbon",
+          "country": "PT",
+          "lat": 38.7251,
+          "lon": -9.1498,
+          "population": 517802
+        },
+        "source": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=PO000008535&startDate=2026-09-24&endDate=2026-09-24&dataTypes=TMAX%2CTMIN%2CPRCP&units=metric&format=json",
+        "dataset": "NOAA NCEI GHCN-Daily (daily-summaries)"
+      }
+    },
+    {
+      "location": "Minneapolis",
+      "date": "2026-10-26",
+      "err_max": -4.3,
+      "station": {
+        "location": "Minneapolis, Minnesota, US",
+        "date": "2026-10-26",
+        "temp_max_c": 12.8,
+        "temp_min_c": 6.7,
+        "precipitation_mm": 0.8,
+        "condition": null,
+        "station": {
+          "id": "USC00214884",
+          "name": "LOWER ST ANTHONY FALLS",
+          "distance_km": 1.3,
+          "lat": 44.9786,
+          "lon": -93.2469
+        },
+        "place": {
+          "name": "Minneapolis",
+          "admin1": "Minnesota",
+          "country": "US",
+          "lat": 44.98,
+          "lon": -93.2638,
+          "population": 410939
+        },
+        "source": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=USC00214884%2CUSC00218450%2CUSC00215838%2CUSW00014922%2CUSW00094960%2CUSC00218477&startDate=2026-10-26&endDate=2026-10-26&dataTypes=TMAX%2CTMIN%2CPRCP&units=metric&format=json",
+        "dataset": "NOAA NCEI GHCN-Daily (daily-summaries)"
+      }
+    },
+    {
+      "location": "London",
+      "date": "2026-09-24",
+      "err_max": -4.1,
+      "station": {
+        "location": "London, England, GB",
+        "date": "2026-09-24",
+        "temp_max_c": 25.1,
+        "temp_min_c": 10.6,
+        "precipitation_mm": 0.0,
+        "condition": null,
+        "station": {
+          "id": "UKE00107650",
+          "name": "HEATHROW",
+          "distance_km": 22.6,
+          "lat": 51.4789,
+          "lon": -0.4489
+        },
+        "place": {
+          "name": "London",
+          "admin1": "England",
+          "country": "GB",
+          "lat": 51.5085,
+          "lon": -0.1257,
+          "population": 8961989
+        },
+        "source": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=UKE00107650%2CUKE00156884%2CUKE00105900%2CUKE00105901&startDate=2026-09-24&endDate=2026-09-24&dataTypes=TMAX%2CTMIN%2CPRCP&units=metric&format=json",
+        "dataset": "NOAA NCEI GHCN-Daily (daily-summaries)"
+      }
+    },
+    {
+      "location": "Mexico City",
+      "date": "2026-10-05",
+      "err_max": -3.8,
+      "station": {
+        "location": "Mexico City, Mexico City, MX",
+        "date": "2026-10-05",
+        "temp_max_c": 25.8,
+        "temp_min_c": 13.8,
+        "precipitation_mm": 46.1,
+        "condition": null,
+        "station": {
+          "id": "MXM00076680",
+          "name": "MEXICO CITY",
+          "distance_km": 6.6,
+          "lat": 19.4,
+          "lon": -99.183
+        },
+        "place": {
+          "name": "Mexico City",
+          "admin1": "Mexico City",
+          "country": "MX",
+          "lat": 19.4285,
+          "lon": -99.1277,
+          "population": 12294193
+        },
+        "source": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=MXM00076680&startDate=2026-10-05&endDate=2026-10-05&dataTypes=TMAX%2CTMIN%2CPRCP&units=metric&format=json",
+        "dataset": "NOAA NCEI GHCN-Daily (daily-summaries)"
+      }
+    },
+    {
+      "location": "Sydney",
+      "date": "2026-09-14",
+      "err_max": 3.7,
+      "station": {
+        "location": "Sydney, New South Wales, AU",
+        "date": "2026-09-14",
+        "temp_max_c": 21.6,
+        "temp_min_c": 15.0,
+        "precipitation_mm": null,
+        "condition": null,
+        "station": {
+          "id": "ASN00066196",
+          "name": "SYDNEY HARBOUR (WEDDING CAKE W",
+          "distance_km": 5.9,
+          "lat": -33.8414,
+          "lon": 151.2633
+        },
+        "place": {
+          "name": "Sydney",
+          "admin1": "New South Wales",
+          "country": "AU",
+          "lat": -33.8678,
+          "lon": 151.2073,
+          "population": 5638830
+        },
+        "source": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=ASN00066196%2CASN00066037%2CASN00066194%2CASN00066124%2CASN00066059%2CASN00066137&startDate=2026-09-14&endDate=2026-09-14&dataTypes=TMAX%2CTMIN%2CPRCP&units=metric&format=json",
+        "dataset": "NOAA NCEI GHCN-Daily (daily-summaries)"
+      }
+    }
+  ],
+  "pass": true
+}
