@@ -41,14 +41,19 @@ Disclosure: this is a hackathon entry. I'm competing in Telegraph Hackathon Seas
 
 ## 1. Reproduce the truth sources
 
-These examples use public, keyless data. On 29 Nov 2026 the registered weather and sanctions URLs returned
-HTTP 403 during an AWS account verification hold. The pool rows still reference those URLs. The steps below
-use the published weather code and a live copy of the sanctions screen.
+These examples use public, keyless data. The original weather and sanctions URLs returned HTTP 403 during
+an AWS account verification hold. The commands below use the replacement endpoints verified on 29 Nov 2026.
+Check the evaluation pool separately for the status of those endpoints as truth-source rows.
 
 ### Weather (WEATHER_FORECAST_VERIFY)
 
-From this clone, run the same station lookup locally against NOAA. This checks the lookup and its source data.
-The registered Lambda URL is listed in the [weather source README](wfv-station-source-v1/README.md).
+```sh
+curl -fsS --get 'https://ueiyyjx6k2endsmmawprxakyxm0rmhxy.lambda-url.eu-north-1.on.aws/verify' --data-urlencode 'location=Denver, Colorado' --data-urlencode 'date=2026-10-20'
+# -> "temp_max_c": 21.1, "station": {"id": "USC00052223", ...}
+```
+
+To reproduce the lookup from this clone, run the published station code against NOAA. The original Lambda URL
+is listed in the [weather source README](wfv-station-source-v1/README.md).
 
 ```sh
 cd wfv-station-source-v1
